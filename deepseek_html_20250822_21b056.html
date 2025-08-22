@@ -1,0 +1,866 @@
+<style>
+    /* أنماط إضافية للجزء الثاني */
+    
+    /* تحسينات عامة */
+    .hidden {
+        display: none !important;
+    }
+    
+    .visible {
+        display: block !important;
+    }
+    
+    .section-padding {
+        padding: 60px 0;
+    }
+    
+    /* تحسينات شريط البحث */
+    .search-filters {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin: 20px 0 40px;
+        flex-wrap: wrap;
+    }
+    
+    .filter-select {
+        padding: 8px 15px;
+        border-radius: var(--border-radius);
+        border: 1px solid #ddd;
+        background-color: white;
+        cursor: pointer;
+    }
+    
+    /* تحسينات البطاقات */
+    .course-rating {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+    
+    .stars {
+        color: #ffc107;
+        margin-left: 5px;
+    }
+    
+    .enrollment-count {
+        font-size: 0.9rem;
+        color: var(--secondary-color);
+    }
+    
+    /* تحسينات لوحة التحكم */
+    .dashboard-tabs {
+        display: flex;
+        border-bottom: 1px solid #ddd;
+        margin-bottom: 30px;
+    }
+    
+    .tab-btn {
+        padding: 10px 20px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-weight: 500;
+        color: var(--secondary-color);
+        border-bottom: 3px solid transparent;
+    }
+    
+    .tab-btn.active {
+        color: var(--primary-color);
+        border-bottom-color: var(--primary-color);
+    }
+    
+    .tab-content {
+        display: none;
+    }
+    
+    .tab-content.active {
+        display: block;
+    }
+    
+    /* تحسينات صفحة التفاصيل */
+    .course-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+    
+    .module-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 15px;
+        border-bottom: 1px solid #eee;
+        transition: var(--transition);
+    }
+    
+    .module-item:hover {
+        background-color: #f9f9f9;
+    }
+    
+    .module-duration {
+        color: var(--secondary-color);
+        font-size: 0.9rem;
+    }
+    
+    /* تحسينات للصفحة الرئيسية */
+    .testimonials {
+        background-color: white;
+        padding: 60px 0;
+    }
+    
+    .testimonial-card {
+        background-color: var(--light-color);
+        border-radius: var(--border-radius);
+        padding: 25px;
+        margin: 15px;
+        box-shadow: var(--box-shadow);
+    }
+    
+    .testimonial-text {
+        font-style: italic;
+        margin-bottom: 15px;
+    }
+    
+    .testimonial-author {
+        display: flex;
+        align-items: center;
+    }
+    
+    .author-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        margin-left: 15px;
+        object-fit: cover;
+    }
+    
+    /* تحسينات للواجهة Mobile */
+    @media (max-width: 768px) {
+        .header-container {
+            flex-direction: column;
+            padding: 15px;
+        }
+        
+        .nav-menu {
+            margin: 15px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .nav-menu li {
+            margin: 5px 10px;
+        }
+        
+        .auth-buttons {
+            margin-top: 15px;
+        }
+        
+        .search-filters {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .course-hero {
+            grid-template-columns: 1fr;
+        }
+        
+        .course-actions {
+            flex-direction: column;
+        }
+    }
+    
+    /* تحسينات للواجهة RTL */
+    [dir="rtl"] .search-input {
+        padding-right: 50px;
+        padding-left: 20px;
+    }
+    
+    [dir="rtl"] .search-icon {
+        right: auto;
+        left: 20px;
+    }
+    
+    [dir="rtl"] .stars {
+        margin-left: 0;
+        margin-right: 5px;
+    }
+    
+    /* تحسينات للرسوم المتحركة */
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    .fade-in {
+        animation: fadeIn 0.5s ease-in;
+    }
+    
+    /* عناصر وهمية للتحميل */
+    .skeleton {
+        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+        background-size: 200% 100%;
+        animation: loading 1.5s infinite;
+        border-radius: var(--border-radius);
+    }
+    
+    @keyframes loading {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+    }
+</style>
+
+<script>
+    // بيانات تجريبية موسعة (50 كورس)
+    const generateSampleCourses = () => {
+        const categories = ["تطوير الويب", "تطوير التطبيقات", "التصميم الجرافيكي", "تحليل البيانات", "الأمن السيبراني", "الذكاء الاصطناعي"];
+        const levels = ["مبتدئ", "متوسط", "متقدم"];
+        const instructors = ["أحمد محمد", "سارة عبدالله", "محمد علي", "فاطمة الزهراء", "علي حسن", "نورة أحمد", "يوسف خالد", "لمى سعيد"];
+        
+        const courses = [];
+        
+        for (let i = 1; i <= 50; i++) {
+            const category = categories[Math.floor(Math.random() * categories.length)];
+            const level = levels[Math.floor(Math.random() * levels.length)];
+            const instructor = instructors[Math.floor(Math.random() * instructors.length)];
+            const rating = (Math.random() * 2 + 3).toFixed(1); // تقييم بين 3 و5
+            const enrollment = Math.floor(Math.random() * 1000) + 100;
+            
+            courses.push({
+                id: i,
+                title: `كورس ${i} في ${category}`,
+                instructor: instructor,
+                description: `هذا الكورس الرائع سيعلمك كل ما تحتاجه في مجال ${category} بمستوى ${level}.`,
+                category: category,
+                level: level,
+                price: Math.floor(Math.random() * 100) + 19.99,
+                rating: parseFloat(rating),
+                enrollment: enrollment,
+                image: `https://placehold.co/600x400/${Math.floor(Math.random()*16777215).toString(16)}/white?text=Course+${i}`,
+                videoUrl: `https://example.com/video${i}.m3u8`,
+                modules: [
+                    { title: "مقدمة في الموضوع", duration: "20:15" },
+                    { title: "الأساسيات النظرية", duration: "35:40" },
+                    { title: "التطبيق العملي", duration: "45:20" },
+                    { title: "مشروع نهائي", duration: "60:30" }
+                ]
+            });
+        }
+        
+        return courses;
+    };
+
+    // دوال إدارة الحالة والتخزين
+    const StorageManager = {
+        // حفظ البيانات في localStorage
+        save: function(key, data) {
+            try {
+                // REPLACE_WITH_API_CALL: سيتم استبدال هذا باستدعاء API حقيقي
+                localStorage.setItem(key, JSON.stringify(data));
+                return true;
+            } catch (error) {
+                console.error('فشل في حفظ البيانات:', error);
+                return false;
+            }
+        },
+        
+        // جلب البيانات من localStorage
+        load: function(key) {
+            try {
+                // REPLACE_WITH_API_CALL: سيتم استبدال هذا باستدعاء API حقيقي
+                const data = localStorage.getItem(key);
+                return data ? JSON.parse(data) : null;
+            } catch (error) {
+                console.error('فشل في تحميل البيانات:', error);
+                return null;
+            }
+        },
+        
+        // حذف البيانات من localStorage
+        remove: function(key) {
+            try {
+                // REPLACE_WITH_API_CALL: سيتم استبدال هذا باستدعاء API حقيقي
+                localStorage.removeItem(key);
+                return true;
+            } catch (error) {
+                console.error('فشل في حذف البيانات:', error);
+                return false;
+            }
+        }
+    };
+
+    // دوال إدارة الكورسات
+    const CourseManager = {
+        courses: [],
+        
+        // تهيئة المدير
+        init: function() {
+            // محاولة تحميل الكورسات من التخزين المحلي
+            const savedCourses = StorageManager.load('courses');
+            
+            if (savedCourses && savedCourses.length > 0) {
+                this.courses = savedCourses;
+            } else {
+                // إنشاء بيانات تجريبية إذا لم توجد بيانات محفوظة
+                this.courses = generateSampleCourses();
+                this.saveCourses();
+            }
+            
+            this.renderCourses();
+            this.setupEventListeners();
+        },
+        
+        // حفظ الكورسات
+        saveCourses: function() {
+            return StorageManager.save('courses', this.courses);
+        },
+        
+        // إضافة كورس جديد
+        addCourse: function(courseData) {
+            const newCourse = {
+                id: this.courses.length + 1,
+                title: courseData.title,
+                instructor: "مدرب جديد", // سيتم استبدالها بمعلومات المستخدم الحقيقي
+                description: courseData.description,
+                category: courseData.category,
+                level: courseData.level,
+                price: parseFloat(courseData.price),
+                rating: 0,
+                enrollment: 0,
+                image: courseData.image,
+                videoUrl: courseData.videoUrl,
+                modules: [
+                    { title: "مقدمة", duration: "10:00" },
+                    { title: "محاضرة أساسية", duration: "30:00" }
+                ]
+            };
+            
+            this.courses.push(newCourse);
+            const success = this.saveCourses();
+            
+            if (success) {
+                this.renderCourses();
+                return newCourse;
+            }
+            
+            return null;
+        },
+        
+        // البحث في الكورسات
+        searchCourses: function(query, filters = {}) {
+            let results = [...this.courses];
+            
+            // تطبيق البحث النصي
+            if (query && query.trim() !== '') {
+                const searchTerm = query.toLowerCase().trim();
+                results = results.filter(course => 
+                    course.title.toLowerCase().includes(searchTerm) ||
+                    course.description.toLowerCase().includes(searchTerm) ||
+                    course.instructor.toLowerCase().includes(searchTerm) ||
+                    course.category.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            // تطبيق الفلاتر
+            if (filters.category && filters.category !== 'all') {
+                results = results.filter(course => course.category === filters.category);
+            }
+            
+            if (filters.level && filters.level !== 'all') {
+                results = results.filter(course => course.level === filters.level);
+            }
+            
+            if (filters.minPrice || filters.maxPrice) {
+                results = results.filter(course => {
+                    if (filters.minPrice && course.price < parseFloat(filters.minPrice)) return false;
+                    if (filters.maxPrice && course.price > parseFloat(filters.maxPrice)) return false;
+                    return true;
+                });
+            }
+            
+            if (filters.sort) {
+                switch (filters.sort) {
+                    case 'price-asc':
+                        results.sort((a, b) => a.price - b.price);
+                        break;
+                    case 'price-desc':
+                        results.sort((a, b) => b.price - a.price);
+                        break;
+                    case 'rating':
+                        results.sort((a, b) => b.rating - a.rating);
+                        break;
+                    case 'newest':
+                        results.sort((a, b) => b.id - a.id);
+                        break;
+                }
+            }
+            
+            return results;
+        },
+        
+        // عرض الكورسات
+        renderCourses: function(coursesToRender = null) {
+            const courses = coursesToRender || this.courses;
+            const container = document.getElementById('coursesContainer');
+            
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            if (courses.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results">
+                        <h3>لا توجد نتائج</h3>
+                        <p>جرب تعديل كلمات البحث أو الفلاتر</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            courses.forEach(course => {
+                const courseCard = document.createElement('div');
+                courseCard.className = 'course-card fade-in';
+                courseCard.innerHTML = `
+                    <img src="${course.image}" alt="${course.title}" class="course-image">
+                    <div class="course-content">
+                        <h3 class="course-title">${course.title}</h3>
+                        <p class="course-instructor">بواسطة: ${course.instructor}</p>
+                        <div class="course-rating">
+                            <span class="stars">${'★'.repeat(Math.round(course.rating))}${'☆'.repeat(5 - Math.round(course.rating))}</span>
+                            <span>${course.rating} (${course.enrollment})</span>
+                        </div>
+                        <div class="course-meta">
+                            <span>${course.category}</span>
+                            <span>${course.level}</span>
+                        </div>
+                        <div class="course-price">$${course.price.toFixed(2)}</div>
+                        <button class="btn btn-primary view-course" data-id="${course.id}">عرض التفاصيل</button>
+                    </div>
+                `;
+                
+                container.appendChild(courseCard);
+            });
+            
+            // إضافة مستمعي الأحداث لأزرار عرض التفاصيل
+            document.querySelectorAll('.view-course').forEach(button => {
+                button.addEventListener('click', function() {
+                    const courseId = parseInt(this.getAttribute('data-id'));
+                    CourseManager.showCourseDetail(courseId);
+                });
+            });
+        },
+        
+        // عرض تفاصيل الكورس
+        showCourseDetail: function(courseId) {
+            const course = this.courses.find(c => c.id === courseId);
+            
+            if (!course) return;
+            
+            document.getElementById('detailCourseTitle').textContent = course.title;
+            document.getElementById('detailCourseInstructor').textContent = `بواسطة: ${course.instructor}`;
+            document.getElementById('detailCourseDescription').textContent = course.description;
+            document.getElementById('detailCourseCategory').textContent = course.category;
+            document.getElementById('detailCourseLevel').textContent = course.level;
+            document.getElementById('detailCoursePrice').textContent = `$${course.price.toFixed(2)}`;
+            
+            const videoPlayer = document.getElementById('courseVideoPlayer');
+            videoPlayer.querySelector('source').src = course.videoUrl;
+            videoPlayer.load();
+            
+            // عرض وحدات الكورس
+            const modulesContainer = document.getElementById('courseModules');
+            modulesContainer.innerHTML = '';
+            
+            course.modules.forEach(module => {
+                const moduleElement = document.createElement('div');
+                moduleElement.className = 'module-item';
+                moduleElement.innerHTML = `
+                    <div>
+                        <h4>${module.title}</h4>
+                    </div>
+                    <span class="module-duration">${module.duration}</span>
+                `;
+                modulesContainer.appendChild(moduleElement);
+            });
+            
+            // إظهار قسم التفاصيل وإخفاء الأقسام الأخرى
+            document.querySelector('.hero').style.display = 'none';
+            document.querySelector('.categories').style.display = 'none';
+            document.querySelector('.courses').style.display = 'none';
+            document.getElementById('courseDetail').style.display = 'block';
+        },
+        
+        // إعداد مستمعي الأحداث
+        setupEventListeners: function() {
+            // البحث عند الكتابة في شريط البحث
+            const searchInput = document.querySelector('.search-input');
+            if (searchInput) {
+                searchInput.addEventListener('input', this.handleSearch.bind(this));
+            }
+            
+            // تطبيق الفلاتر
+            const filterSelects = document.querySelectorAll('.filter-select');
+            filterSelects.forEach(select => {
+                select.addEventListener('change', this.handleSearch.bind(this));
+            });
+            
+            // نموذج إضافة كورس جديد
+            const courseForm = document.getElementById('courseForm');
+            if (courseForm) {
+                courseForm.addEventListener('submit', this.handleAddCourse.bind(this));
+            }
+        },
+        
+        // معالجة البحث والفرز
+        handleSearch: function() {
+            const searchInput = document.querySelector('.search-input');
+            const categoryFilter = document.getElementById('categoryFilter');
+            const levelFilter = document.getElementById('levelFilter');
+            const sortFilter = document.getElementById('sortFilter');
+            
+            const query = searchInput ? searchInput.value : '';
+            const filters = {
+                category: categoryFilter ? categoryFilter.value : 'all',
+                level: levelFilter ? levelFilter.value : 'all',
+                sort: sortFilter ? sortFilter.value : 'newest'
+            };
+            
+            const results = this.searchCourses(query, filters);
+            this.renderCourses(results);
+        },
+        
+        // معالجة إضافة كورس جديد
+        handleAddCourse: function(event) {
+            event.preventDefault();
+            
+            const title = document.getElementById('courseTitle').value;
+            const description = document.getElementById('courseDescription').value;
+            const category = document.getElementById('courseCategory').value;
+            const level = document.getElementById('courseLevel').value;
+            const price = document.getElementById('coursePrice').value;
+            const image = document.getElementById('courseImage').value;
+            const videoUrl = document.getElementById('videoUrl').value;
+            
+            const newCourse = this.addCourse({
+                title,
+                description,
+                category,
+                level,
+                price,
+                image,
+                videoUrl
+            });
+            
+            if (newCourse) {
+                alert('تم إضافة الكورس بنجاح!');
+                document.getElementById('courseForm').reset();
+                this.showCourseDetail(newCourse.id);
+            } else {
+                alert('حدث خطأ أثناء إضافة الكورس. يرجى المحاولة مرة أخرى.');
+            }
+        }
+    };
+
+    // دوال إدارة واجهة المستخدم
+    const UIManager = {
+        // تهيئة الواجهة
+        init: function() {
+            this.setupAuthUI();
+            this.setupNavigation();
+            this.setupInstructorDashboard();
+        },
+        
+        // إعداد واجهة المصادقة
+        setupAuthUI: function() {
+            const user = AuthManager.getCurrentUser();
+            this.updateAuthUI(user);
+        },
+        
+        // تحديث واجهة المصادقة
+        updateAuthUI: function(user) {
+            const loginBtn = document.getElementById('loginBtn');
+            const registerBtn = document.getElementById('registerBtn');
+            const instructorBtn = document.getElementById('instructorBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            
+            if (user) {
+                if (loginBtn) loginBtn.style.display = 'none';
+                if (registerBtn) registerBtn.style.display = 'none';
+                if (logoutBtn) logoutBtn.style.display = 'block';
+                
+                if (user.role === 'instructor' && instructorBtn) {
+                    instructorBtn.style.display = 'block';
+                }
+            } else {
+                if (loginBtn) loginBtn.style.display = 'block';
+                if (registerBtn) registerBtn.style.display = 'block';
+                if (instructorBtn) instructorBtn.style.display = 'none';
+                if (logoutBtn) logoutBtn.style.display = 'none';
+            }
+        },
+        
+        // إعداد التنقل بين الصفحات
+        setupNavigation: function() {
+            // الانتقال إلى الصفحة الرئيسية عند النقر على الشعار
+            const logo = document.querySelector('.logo');
+            if (logo) {
+                logo.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.goToHomepage();
+                });
+            }
+            
+            // أزرار المصادقة
+            const loginBtn = document.getElementById('loginBtn');
+            const registerBtn = document.getElementById('registerBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const instructorBtn = document.getElementById('instructorBtn');
+            
+            if (loginBtn) {
+                loginBtn.addEventListener('click', () => {
+                    AuthManager.login();
+                    this.updateAuthUI(AuthManager.getCurrentUser());
+                });
+            }
+            
+            if (registerBtn) {
+                registerBtn.addEventListener('click', () => {
+                    AuthManager.register();
+                    this.updateAuthUI(AuthManager.getCurrentUser());
+                });
+            }
+            
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    AuthManager.logout();
+                    this.updateAuthUI(null);
+                    this.goToHomepage();
+                });
+            }
+            
+            if (instructorBtn) {
+                instructorBtn.addEventListener('click', () => {
+                    this.showInstructorDashboard();
+                });
+            }
+        },
+        
+        // الانتقال إلى الصفحة الرئيسية
+        goToHomepage: function() {
+            document.querySelector('.hero').style.display = 'block';
+            document.querySelector('.categories').style.display = 'block';
+            document.querySelector('.courses').style.display = 'block';
+            document.getElementById('instructorDashboard').style.display = 'none';
+            document.getElementById('courseDetail').style.display = 'none';
+            
+            // إعادة تعيين البحث والفلاتر
+            const searchInput = document.querySelector('.search-input');
+            if (searchInput) searchInput.value = '';
+            
+            const filterSelects = document.querySelectorAll('.filter-select');
+            filterSelects.forEach(select => {
+                select.value = 'all';
+            });
+            
+            CourseManager.renderCourses();
+        },
+        
+        // إعداد لوحة تحكم المدرب
+        setupInstructorDashboard: function() {
+            const dashboardTabs = document.querySelectorAll('.tab-btn');
+            
+            if (dashboardTabs.length > 0) {
+                dashboardTabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        // إزالة النشاط من جميع الألسنة
+                        dashboardTabs.forEach(t => t.classList.remove('active'));
+                        
+                        // إخفاء جميع محتويات الألسنة
+                        document.querySelectorAll('.tab-content').forEach(content => {
+                            content.classList.remove('active');
+                        });
+                        
+                        // إضافة النشاط للسان المحدد
+                        tab.classList.add('active');
+                        
+                        // إظهار محتوى السان المحدد
+                        const tabName = tab.getAttribute('data-tab');
+                        document.getElementById(`${tabName}Tab`).classList.add('active');
+                    });
+                });
+            }
+        },
+        
+        // عرض لوحة تحكم المدرب
+        showInstructorDashboard: function() {
+            document.querySelector('.hero').style.display = 'none';
+            document.querySelector('.categories').style.display = 'none';
+            document.querySelector('.courses').style.display = 'none';
+            document.getElementById('courseDetail').style.display = 'none';
+            document.getElementById('instructorDashboard').style.display = 'block';
+            
+            // تفعيل أول سان افتراضيًا
+            const firstTab = document.querySelector('.tab-btn');
+            if (firstTab) firstTab.click();
+        }
+    };
+
+    // دوال إدارة المصادقة
+    const AuthManager = {
+        // تسجيل الدخول (محاكاة)
+        login: function() {
+            // REPLACE_WITH_API_CALL: سيتم استبدال هذا باستدعاء API حقيقي
+            const user = {
+                id: 1,
+                name: 'مستخدم تجريبي',
+                email: 'user@example.com',
+                role: 'instructor', // أو 'student'
+                token: 'fake-jwt-token'
+            };
+            
+            StorageManager.save('currentUser', user);
+            return user;
+        },
+        
+        // التسجيل (محاكاة)
+        register: function() {
+            // REPLACE_WITH_API_CALL: سيتم استبدال هذا باستدعاء API حقيقي
+            const user = {
+                id: 2,
+                name: 'مستخدم جديد',
+                email: 'newuser@example.com',
+                role: 'student',
+                token: 'fake-jwt-token-new'
+            };
+            
+            StorageManager.save('currentUser', user);
+            return user;
+        },
+        
+        // تسجيل الخروج
+        logout: function() {
+            StorageManager.remove('currentUser');
+        },
+        
+        // الحصول على المستخدم الحالي
+        getCurrentUser: function() {
+            return StorageManager.load('currentUser');
+        }
+    };
+
+    // تهيئة التطبيق عند تحميل الصفحة
+    document.addEventListener('DOMContentLoaded', function() {
+        // تهيئة إدارة الكورسات
+        CourseManager.init();
+        
+        // تهيئة واجهة المستخدم
+        UIManager.init();
+        
+        // إضافة عناصر وهمية للتحميل إذا لزم الأمر
+        setTimeout(() => {
+            document.querySelectorAll('.skeleton').forEach(el => {
+                el.classList.remove('skeleton');
+            });
+        }, 1000);
+    });
+
+    // REPLACE_WITH_API_CALL: سيتم استبدال جميع عمليات localStorage واستدعاءات المحاكاة بـ API حقيقي
+    // تعليقات لأماكن الحرجة في النظام:
+    // 1. حماية الفيديو: نوصي باستخدام تقنيات مثل signed URLs، التشفير، أو DRM
+    // 2. إعدادات CORS: تأكد من ضبطها بشكل صحيح على الخادم للسماح بطلبات من نطاقك فقط
+    // 3. المصادقة: استخدم JWT أو تقنية مشابهة مع صلاحية محدودة
+    // 4. معالجة الأخطاء: أضف معالجة مناسبة للأخطاء في جميع استدعاءات API
+</script>
+
+<!-- إضافة عناصر واجهة المستخدم الإضافية -->
+<div class="search-filters">
+    <select id="categoryFilter" class="filter-select">
+        <option value="all">جميع التصنيفات</option>
+        <option value="تطوير الويب">تطوير الويب</option>
+        <option value="تطوير التطبيقات">تطوير التطبيقات</option>
+        <option value="التصميم الجرافيكي">التصميم الجرافيكي</option>
+        <option value="تحليل البيانات">تحليل البيانات</option>
+        <option value="الأمن السيبراني">الأمن السيبراني</option>
+        <option value="الذكاء الاصطناعي">الذكاء الاصطناعي</option>
+    </select>
+    
+    <select id="levelFilter" class="filter-select">
+        <option value="all">جميع المستويات</option>
+        <option value="مبتدئ">مبتدئ</option>
+        <option value="متوسط">متوسط</option>
+        <option value="متقدم">متقدم</option>
+    </select>
+    
+    <select id="sortFilter" class="filter-select">
+        <option value="newest">الأحدث</option>
+        <option value="price-asc">السعر: من الأقل للأعلى</option>
+        <option value="price-desc">السعر: من الأعلى للأقل</option>
+        <option value="rating">الأعلى تقييمًا</option>
+    </select>
+</div>
+
+<!-- قسم آراء العملاء -->
+<section class="testimonials">
+    <div class="container">
+        <h2 class="section-title">آراء طلابنا</h2>
+        <div class="testimonials-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"هذه المنصة غيرت مساري المهني بالكامل. الكورسات ممتازة والمدربون محترفون."</p>
+                <div class="testimonial-author">
+                    <img src="https://placehold.co/50x50/4a6cf7/white?text=م" alt="محمد" class="author-avatar">
+                    <div>
+                        <h4>محمد السيد</h4>
+                        <p>مطور ويب</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <p class="testimonial-text">"تجربة تعليمية رائعة. استفدت كثيرًا من الكورسات وتمكنت من تطوير مهاراتي بشكل ملحوظ."</p>
+                <div class="testimonial-author">
+                    <img src="https://placehold.co/50x50/198754/white?text=س" alt="سارة" class="author-avatar">
+                    <div>
+                        <h4>سارة أحمد</h4>
+                        <p>مصممة واجهات</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <p class="testimonial-text">"أفضل منصة تعليمية باللغة العربية. المحتوى متنوع ومناسب لجميع المستويات."</p>
+                <div class="testimonial-author">
+                    <img src="https://placehold.co/50x50/ffc107/white?text=ع" alt="علي" class="author-avatar">
+                    <div>
+                        <h4>علي محمود</h4>
+                        <p>مطور تطبيقات</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- تحسينات لوحة تحكم المدرب -->
+<div class="container">
+    <div class="dashboard-tabs">
+        <button class="tab-btn active" data-tab="courses">كورساتي</button>
+        <button class="tab-btn" data-tab="analytics">الإحصائيات</button>
+        <button class="tab-btn" data-tab="settings">الإعدادات</button>
+    </div>
+    
+    <div id="coursesTab" class="tab-content active">
+        <!-- محتوى كورساتي -->
+    </div>
+    
+    <div id="analyticsTab" class="tab-content">
+        <h3>إحصائيات الأداء</h3>
+        <p>هنا ستظهر إحصائيات أداء كورساتك وطلابك.</p>
+        <!-- REPLACE_WITH_API_CALL: سيتم استبدال هذا ببيانات حقيقية من API -->
+    </div>
+    
+    <div id="settingsTab" class="tab-content">
+        <h3>إعدادات الحساب</h3>
+        <p>هنا يمكنك تعديل إعدادات حسابك الشخصي.</p>
+        <!-- REPLACE_WITH_API_CALL: سيتم استبدال هذا باستدعاء API حقيقي -->
+    </div>
+</div>

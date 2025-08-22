@@ -1,0 +1,37 @@
+{
+  "name": "my-educational-platform",
+  "version": "1.0.0",
+  "description": "منصة تعليمية شاملة باستخدام Next.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "deploy:vercel": "node scripts/deploy/vercel.js",
+    "deploy:firebase": "node scripts/deploy/firebase.js",
+    "seed:data": "node scripts/migration/seed-data.js"
+  },
+  "dependencies": {
+    "next": "^14.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "firebase": "^10.0.0",
+    "firebase-admin": "^11.0.0",
+    "stripe": "^12.0.0",
+    "next-auth": "^4.0.0",
+    "lucide-react": "^0.0.0",
+    "react-hook-form": "^7.0.0",
+    "react-query": "^3.0.0",
+    "swr": "^2.0.0",
+    "js-cookie": "^3.0.0",
+    "date-fns": "^2.0.0",
+    "classnames": "^2.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0",
+    "eslint-config-next": "^14.0.0",
+    "autoprefixer": "^10.0.0",
+    "postcss": "^8.0.0",
+    "tailwindcss": "^3.0.0"
+  }
+}

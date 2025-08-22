@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التعليم - البحث والفلترة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6cf7;
+            --secondary-color: #6c757d;
+            --success-color: #198754;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --background-color: #f9fafb;
+            --text-color: #333;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 20px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: var(--border-radius);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* Search and Filter Section */
+        .search-section {
+            padding: 40px 0;
+            background: linear-gradient(to left, rgba(74, 108, 247, 0.1), rgba(74, 108, 247, 0.05));
+        }
+
+        .search-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .search-header h1 {
+            font-size: 2.2rem;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .search-header p {
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        @media (max-width: 768px) {
+            .search-container {
+                flex-direction: column;
+            }
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border-radius: var(--border-radius);
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        .search-button {
+            padding: 0 25px;
+            border-radius: var(--border-radius);
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .filters-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+        }
+
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .filters-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .reset-filters {
+            color: var(--primary-color);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .filter-group {
+            margin-bottom: 15px;
+        }
+
+        .filter-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .filter-select {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: var(--border-radius);
+            border: 1px solid #ddd;
+            background-color: white;
+            cursor: pointer;
+        }
+
+        .filter-checkbox {
+            margin-left: 8px;
+        }
+
+        .price-range {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .price-input {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: var(--border-radius);
+            border: 1px solid #ddd;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        /* Courses Grid */
+        .courses-section {
+            padding: 40px 0;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .results-count {
+            color: var(--secondary-color);
+        }
+
+        .sort-select {
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            border: 1px solid #ddd;
+            background-color: white;
+            cursor: pointer;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .course-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-image {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .course-content {
+            padding: 20px;
+        }
+
+        .course-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .course-instructor {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+        }
+
+        .course-price {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .course-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .stars {
+            color: #ffc107;
+            margin-left: 5px;
+        }
+
+        .view-course-btn {
+            width: 100%;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            gap: 10px;
+        }
+
+        .page-btn {
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            border: 1px solid #ddd;
+            background-color: white;
+            cursor: pointer;
+        }
+
+        .page-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .no-results-icon {
+            font-size: 4rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .no-results-text {
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-heading {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+            padding-right: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-menu {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .search-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .results-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">منصة التعليم</a>
+            
+            <ul class="nav-menu">
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#" class="active">الكورسات</a></li>
+                <li><a href="#">كورساتي</a></li>
+                <li><a href="#">المدربون</a></li>
+                <li><a href="#">المدونة</a></li>
+                <li><a href="#">اتصل بنا</a></li>
+            </ul>
+            
+            <div class="auth-buttons">
+                <button class="btn btn-outline" id="loginBtn">تسجيل الدخول</button>
+                <button class="btn btn-primary" id="registerBtn">إنشاء حساب</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search and Filter Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-header">
+                <h1>ابحث عن الكورس المناسب لك</h1>
+                <p>استخدم أدوات البحث والفلترة المتقدمة للعثور على الكورس المثالي</p>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن كورس، موضوع، أو مدرب...">
+                <button class="search-button" onclick="filterCourses()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            
+            <div class="filters-container">
+                <div class="filters-header">
+                    <div class="filters-title">فلاتر البحث</div>
+                    <div class="reset-filters" onclick="resetFilters()">إعادة تعيين الفلاتر</div>
+                </div>
+                
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label class="filter-label">التصنيف</label>
+                        <select class="filter-select" id="categoryFilter">
+                            <option value="">جميع التصنيفات</option>
+                            <option value="تطوير الويب">تطوير الويب</option>
+                            <option value="تطوير التطبيقات">تطوير التطبيقات</option>
+                            <option value="التصميم الجرافيكي">التصميم الجرافيكي</option>
+                            <option value="تحليل البيانات">تحليل البيانات</option>
+                            <option value="الأمن السيبراني">الأمن السيبراني</option>
+                            <option value="الذكاء الاصطناعي">الذكاء الاصطناعي</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">المستوى</label>
+                        <select class="filter-select" id="levelFilter">
+                            <option value="">جميع المستويات</option>
+                            <option value="مبتدئ">مبتدئ</option>
+                            <option value="متوسط">متوسط</option>
+                            <option value="متقدم">متقدم</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">السعر</label>
+                        <select class="filter-select" id="priceFilter">
+                            <option value="">جميع الأسعار</option>
+                            <option value="free">مجاني</option>
+                            <option value="paid">مدفوع</option>
+                            <option value="discount">به خصم</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">المدة</label>
+                        <select class="filter-select" id="durationFilter">
+                            <option value="">جميع المدد</option>
+                            <option value="short">قصير (أقل من 5 ساعات)</option>
+                            <option value="medium">متوسط (5-10 ساعات)</option>
+                            <option value="long">طويل (أكثر من 10 ساعات)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">نطاق السعر</label>
+                    <div class="price-range">
+                        <input type="number" class="price-input" id="minPrice" placeholder="最低价" min="0">
+                        <span>إلى</span>
+                        <input type="number" class="price-input" id="maxPrice" placeholder="最高价" min="0">
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <label>
+                        <input type="checkbox" class="filter-checkbox" id="certificateFilter"> 
+                        يشمل شهادة
+                    </label>
+                </div>
+                
+                <div class="filter-buttons">
+                    <button class="btn btn-primary" onclick="filterCourses()">تطبيق الفلاتر</button>
+                    <button class="btn btn-outline" onclick="resetFilters()">إعادة تعيين</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses-section">
+        <div class="container">
+            <div class="results-header">
+                <div class="results-count" id="resultsCount">عرض 1-10 من 50 نتيجة</div>
+                <select class="sort-select" id="sortSelect" onchange="filterCourses()">
+                    <option value="newest">الأحدث</option>
+                    <option value="popular">الأكثر شيوعاً</option>
+                    <option value="rating">الأعلى تقييماً</option>
+                    <option value="price-low">السعر: من الأقل للأعلى</option>
+                    <option value="price-high">السعر: من الأعلى للأقل</option>
+                </select>
+            </div>
+            
+            <div class="courses-grid" id="coursesGrid">
+                <!-- سيتم ملء الكورسات ديناميكياً -->
+            </div>
+            
+            <div class="pagination" id="pagination">
+                <!-- سيتم إضافة أزرار الترقيم ديناميكياً -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="footer-heading">منصة التعليم</h3>
+                    <p>نقدم لكم أفضل الكورسات التعليمية بأعلى جودة لتطوير مهاراتكم وتحقيق أهدافكم المهنية.</p>
+                </div>
+                
+                <div>
+                    <h3 class="footer-heading">روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">الرئيسية</a></li>
+                        <li><a href="#">الكورسات</a></li>
+                        <li><a href="#">كورساتي</a></li>
+                        <li><a href="#">المدونة</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-heading">التصنيفات</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">تطوير الويب</a></li>
+                        <li><a href="#">تطوير التطبيقات</a></li>
+                        <li><a href="#">التصميم الجرافيكي</a></li>
+                        <li><a href="#">تحليل البيانات</a></li>
+                        <li><a href="#">الأمن السيبراني</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-heading">اتصل بنا</h3>
+                    <ul class="footer-links">
+                        <li>البريد الإلكتروني: info@example.com</li>
+                        <li>الهاتف: +1234567890</li>
+                        <li>العنوان: مدينة، شارع، الدولة</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 منصة التعليم. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات تجريبية للكورسات
+        const courses = [
+            {
+                id: 1,
+                title: "تعلم تطوير الويب من الصفر للإحتراف",
+                instructor: "أحمد محمد",
+                description: "هذا الكورس سيعلمك كل ما تحتاجه لتصبح مطور ويب محترف من الصفر.",
+                category: "تطوير الويب",
+                level: "مبتدئ",
+                price: 49.99,
+                originalPrice: 99.99,
+                rating: 4.5,
+                enrollment: 1245,
+                duration: "10 ساعات",
+                image: "https://placehold.co/600x400/4a6cf7/white?text=Web+Development",
+                videoUrl: "https://example.com/video1.m3u8",
+                hasCertificate: true,
+                createdAt: "2023-01-15"
+            },
+            {
+                id: 2,
+                title: "تعلم React.js بشكل متقدم",
+                instructor: "سارة عبدالله",
+                description: "احترف React.js مع هذا الكورس الشامل الذي يغطي كل ما تحتاجه.",
+                category: "تطوير الويب",
+                level: "متوسط",
+                price: 69.99,
+                rating: 4.7,
+                enrollment: 845,
+                duration: "14 ساعة",
+                image: "https://placehold.co/600x400/198754/white?text=React.js",
+                videoUrl: "https://example.com/video2.m3u8",
+                hasCertificate: true,
+                createdAt: "2023-02-20"
+            },
+            {
+                id: 3,
+                title: "تعلم تصميم واجهات المستخدم",
+                instructor: "محمد علي",
+                description: "احترف تصميم واجهات المستخدم مع أحدث الأدوات والتقنيات.",
+                category: "التصميم الجرافيكي",
+                level: "مبتدئ",
+                price: 39.99,
+                rating: 4.3,
+                enrollment: 956,
+                duration: "8 ساعات",
+                image: "https://placehold.co/600x400/ffc107/white?text=UI+Design",
+                videoUrl: "https://example.com/video3.m3u8",
+                hasCertificate: false,
+                createdAt: "2023-03-10"
+            },
+            {
+                id: 4,
+                title: "تحليل البيانات باستخدام Python",
+                instructor: "فاطمة الزهراء",
+                description: "تعلم تحليل البيانات واستخراج insights باستخدام Python.",
+                category: "تحليل البيانات",
+                level: "متوسط",
+                price: 59.99,
+                rating: 4.6,
+                enrollment: 723,
+                duration: "12 ساعة",
+                image: "https://placehold.co/600x400/4a6cf7/white?text=Data+Analysis",
+                videoUrl: "https://example.com/video4.m3u8",
+                hasCertificate: true,
+                createdAt: "2023-04-05"
+            },
+            {
+                id: 5,
+                title: "أساسيات الأمن السيبراني",
+                instructor: "علي حسن",
+                description: "تعلم أساسيات الأمن السيبراني وكيفية حماية أنظمتك من الهجمات.",
+                category: "الأمن السيبراني",
+                level: "مبتدئ",
+                price: 0,
+                rating: 4.2,
+                enrollment: 1562,
+                duration: "6 ساعات",
+                image: "https://placehold.co/600x400/198754/white?text=Cybersecurity",
+                videoUrl: "https://example.com/video5.m3u8",
+                hasCertificate: false,
+                createdAt: "2023-01-30"
+            },
+            {
+                id: 6,
+                title: "مقدمة في الذكاء الاصطناعي",
+                instructor: "نورة أحمد",
+                description: "تعرف على أساسيات الذكاء الاصطناعي وتعلم الآلة.",
+                category: "الذكاء الاصطناعي",
+                level: "مبتدئ",
+                price: 79.99,
+                rating: 4.8,
+                enrollment: 632,
+                duration: "16 ساعة",
+                image: "https://placehold.co/600x400/ffc107/white?text=AI+Course",
+                videoUrl: "https://example.com/video6.m3u8",
+                hasCertificate: true,
+                createdAt: "2023-05-12"
+            }
+        ];
+
+        // حالة التطبيق
+        let currentPage = 1;
+        const coursesPerPage = 6;
+        let filteredCourses = [...courses];
+
+        // عرض الكورسات
+        function renderCourses(coursesToRender) {
+            const coursesGrid = document.getElementById('coursesGrid');
+            coursesGrid.innerHTML = '';
+            
+            if (coursesToRender.length === 0) {
+                coursesGrid.innerHTML = `
+                    <div class="no-results">
+                        <div class="no-results-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3 class="no-results-text">لم نعثر على أي نتائج</h3>
+                        <p>جرب تعديل كلمات البحث أو الفلاتر</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const startIndex = (currentPage - 1) * coursesPerPage;
+            const paginatedCourses = coursesToRender.slice(startIndex, startIndex + coursesPerPage);
+            
+            paginatedCourses.forEach(course => {
+                const courseCard = document.createElement('div');
+                courseCard.className = 'course-card';
+                courseCard.innerHTML = `
+                    <img src="${course.image}" alt="${course.title}" class="course-image">
+                    <div class="course-content">
+                        <h3 class="course-title">${course.title}</h3>
+                        <p class="course-instructor">بواسطة: ${course.instructor}</p>
+                        
+                        <div class="course-rating">
+                            <span class="stars">${'★'.repeat(Math.round(course.rating))}${'☆'.repeat(5 - Math.round(course.rating))}</span>
+                            <span>${course.rating} (${course.enrollment})</span>
+                        </div>
+                        
+                        <div class="course-meta">
+                            <span>${course.category}</span>
+                            <span>${course.level}</span>
+                            <span>${course.duration}</span>
+                        </div>
+                        
+                        <div class="course-price">
+                            ${course.price === 0 ? 'مجاني' : `$${course.price}`}
+                            ${course.originalPrice > course.price ? 
+                                `<span style="text-decoration: line-through; color: var(--secondary-color); margin-right: 8px;">$${course.originalPrice}</span>` : ''}
+                        </div>
+                        
+                        <div class="view-course-btn">
+                            <button class="btn btn-primary">عرض الكورس</button>
+                        </div>
+                    </div>
+                `;
+                
+                coursesGrid.appendChild(courseCard);
+            });
+            
+            renderPagination(coursesToRender.length);
+            updateResultsCount(coursesToRender.length);
+        }
+
+        // عرض أزرار الترقيم
+        function renderPagination(totalCourses) {
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+            
+            const totalPages = Math.ceil(totalCourses / coursesPerPage);
+            
+            if (totalPages <= 1) return;
+            
+            // زر السابق
+            if (currentPage > 1) {
+                const prevBtn = document.createElement('button');
+                prevBtn.className = 'page-btn';
+                prevBtn.innerHTML = '<i class="fas fa-arrow-right"></i>';
+                prevBtn.addEventListener('click', () => {
+                    currentPage--;
+                    renderCourses(filteredCourses);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+                pagination.appendChild(prevBtn);
+            }
+            
+            // أزرار الصفحات
+            for (let i = 1; i <= totalPages; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.addEventListener('click', () => {
+                    currentPage = i;
+                    renderCourses(filteredCourses);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+                pagination.appendChild(pageBtn);
+            }
+            
+            // زر التالي
+            if (currentPage < totalPages) {
+                const nextBtn = document.createElement('button');
+                nextBtn.className = 'page-btn';
+                nextBtn.innerHTML = '<i class="fas fa-arrow-left"></i>';
+                nextBtn.addEventListener('click', () => {
+                    currentPage++;
+                    renderCourses(filteredCourses);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+                pagination.appendChild(nextBtn);
+            }
+        }
+
+        // تحديث عدد النتائج
+        function updateResultsCount(total) {
+            const startIndex = (currentPage - 1) * coursesPerPage + 1;
+            const endIndex = Math.min(startIndex + coursesPerPage - 1, total);
+            
+            document.getElementById('resultsCount').textContent = 
+                `عرض ${startIndex}-${endIndex} من ${total} نتيجة`;
+        }
+
+        // تطبيق الفلاتر والبحث
+        function filterCourses() {
+            const searchText = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const level = document.getElementById('levelFilter').value;
+            const priceType = document.getElementById('priceFilter').value;
+            const duration = document.getElementById('durationFilter').value;
+            const minPrice = parseFloat(document.getElementById('minPrice').value) || 0;
+            const maxPrice = parseFloat(document.getElementById('maxPrice').value) || Infinity;
+            const hasCertificate = document.getElementById('certificateFilter').checked;
+            const sortBy = document.getElementById('sortSelect').value;
+            
+            filteredCourses = courses.filter(course => {
+                // تطبيق البحث النصي
+                const matchesSearch = searchText === '' || 
+                    course.title.toLowerCase().includes(searchText) ||
+                    course.description.toLowerCase().includes(searchText) ||
+                    course.instructor.toLowerCase().includes(searchText);
+                
+                // تطبيق فلاتر التصنيف والمستوى
+                const matchesCategory = category === '' || course.category === category;
+                const matchesLevel = level === '' || course.level === level;
+                
+                // تطبيق فلاتر السعر
+                let matchesPriceType = true;
+                if (priceType === 'free') {
+                    matchesPriceType = course.price === 0;
+                } else if (priceType === 'paid') {
+                    matchesPriceType = course.price > 0;
+                } else if (priceType === 'discount') {
+                    matchesPriceType = course.originalPrice > course.price;
+                }
+                
+                const matchesPriceRange = course.price >= minPrice && course.price <= maxPrice;
+                
+                // تطبيق فلترة المدة
+                let matchesDuration = true;
+                if (duration === 'short') {
+                    const hours = parseInt(course.duration);
+                    matchesDuration = hours < 5;
+                } else if (duration === 'medium') {
+                    const hours = parseInt(course.duration);
+                    matchesDuration = hours >= 5 && hours <= 10;
+                } else if (duration === 'long') {
+                    const hours = parseInt(course.duration);
+                    matchesDuration = hours > 10;
+                }
+                
+                // تطبيق فلترة الشهادة
+                const matchesCertificate = !hasCertificate || course.hasCertificate;
+                
+                return matchesSearch && matchesCategory && matchesLevel && 
+                       matchesPriceType && matchesPriceRange && matchesDuration && matchesCertificate;
+            });
+            
+            // تطبيق الترتيب
+            switch (sortBy) {
+                case 'newest':
+                    filteredCourses.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                    break;
+                case 'popular':
+                    filteredCourses.sort((a, b) => b.enrollment - a.enrollment);
+                    break;
+                case 'rating':
+                    filteredCourses.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'price-low':
+                    filteredCourses.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filteredCourses.sort((a, b) => b.price - a.price);
+                    break;
+            }
+            
+            currentPage = 1;
+            renderCourses(filteredCourses);
+        }
+
+        // إعادة تعيين الفلاتر
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoryFilter').value = '';
+            document.getElementById('levelFilter').value = '';
+            document.getElementById('priceFilter').value = '';
+            document.getElementById('durationFilter').value = '';
+            document.getElementById('minPrice').value = '';
+            document.getElementById('maxPrice').value = '';
+            document.getElementById('certificateFilter').checked = false;
+            document.getElementById('sortSelect').value = 'newest';
+            
+            filteredCourses = [...courses];
+            currentPage = 1;
+            renderCourses(filteredCourses);
+        }
+
+        // البحث عند الضغط على Enter
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                filterCourses();
+            }
+        });
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCourses(courses);
+            
+            // إضافة مستمعي الأحداث لأزرار التسجيل
+            document.getElementById('loginBtn').addEventListener('click', function() {
+                alert('سيتم توجيهك إلى صفحة تسجيل الدخول');
+            });
+            
+            document.getElementById('registerBtn').addEventListener('click', function() {
+                alert('سيتم توجيهك إلى صفحة إنشاء حساب');
+            });
+        });
+
+        // REPLACE_WITH_API_CALL: سيتم استبدال هذا باستدعاء API حقيقي
+        // تعليقات لأماكن الحرجة في النظام:
+        // 1. البحث: سيتم استبدال البحث المحلي باستدعاء API للبحث في قاعدة البيانات
+        // 2. الفلترة: سيتم نقل معالجة الفلترة إلى الخادم لأداء أفضل
+        // 3. الترقيم: سيتم تطبيق الترقيم على مستوى الخادم لتحسين الأداء
+    </script>
+</body>
+</html>

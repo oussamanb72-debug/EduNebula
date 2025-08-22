@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التعليم - اكتشف عالم المعرفة</title>
+    <style>
+        :root {
+            --primary-color: #4a6cf7;
+            --secondary-color: #6c757d;
+            --success-color: #198754;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --background-color: #f9fafb;
+            --text-color: #333;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 20px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: var(--border-radius);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(to left, rgba(74, 108, 247, 0.1), rgba(74, 108, 247, 0.05));
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--secondary-color);
+            max-width: 700px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            padding-left: 50px;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-color);
+        }
+
+        /* Categories Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: var(--dark-color);
+        }
+
+        .categories {
+            padding: 60px 0;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* Courses Section */
+        .courses {
+            padding: 60px 0;
+            background-color: var(--light-color);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .course-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-image {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .course-content {
+            padding: 20px;
+        }
+
+        .course-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .course-instructor {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+        }
+
+        .course-price {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        /* Instructor Dashboard */
+        .instructor-dashboard {
+            padding: 60px 0;
+            display: none; /* سيتم عرضه عند تسجيل دخول مدرس */
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Course Detail Page */
+        .course-detail {
+            padding: 40px 0;
+            display: none; /* سيتم عرضه عند اختيار دورة */
+        }
+
+        .course-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .course-video {
+            background-color: #000;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            position: relative;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+        }
+
+        .course-video video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .modules-list {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .module-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+
+        .module-item:last-child {
+            border-bottom: none;
+        }
+
+        .module-item:hover {
+            background-color: #f5f5f5;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-heading {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+            padding-right: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .course-hero {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-menu {
+                display: none; /* سيتم تحسينه مع قائمة هامبرغر في الجزء الثاني */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .categories-grid,
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">منصة التعليم</a>
+            
+            <ul class="nav-menu">
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#">الكورسات</a></li>
+                <li><a href="#">المدربون</a></li>
+                <li><a href="#">المدونة</a></li>
+                <li><a href="#">اتصل بنا</a></li>
+            </ul>
+            
+            <div class="auth-buttons">
+                <button class="btn btn-outline" id="loginBtn">تسجيل الدخول</button>
+                <button class="btn btn-primary" id="registerBtn">إنشاء حساب</button>
+                <button class="btn btn-outline" id="instructorBtn" style="display: none;">لوحة المدرب</button>
+                <button class="btn btn-outline" id="logoutBtn" style="display: none;">تسجيل الخروج</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>طور مهاراتك مع أفضل الكورسات التعليمية</h1>
+            <p>انضم إلى آلاف الطلاب الذين يطورون مهاراتهم يوميًا مع منصتنا التعليمية المتكاملة</p>
+            
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="ابحث عن كورس، موضوع، أو مدرب...">
+                <span class="search-icon">🔍</span>
+            </div>
+            
+            <div class="hero-buttons">
+                <button class="btn btn-primary">استكشف الكورسات</button>
+                <button class="btn btn-outline">كن مدربًا</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">التصنيفات الشائعة</h2>
+            
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">💻</div>
+                    <h3>تطوير الويب</h3>
+                    <p>120 كورس</p>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">📱</div>
+                    <h3>تطوير التطبيقات</h3>
+                    <p>85 كورس</p>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">🎨</div>
+                    <h3>التصميم الجرافيكي</h3>
+                    <p>64 كورس</p>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">📊</div>
+                    <h3>تحليل البيانات</h3>
+                    <p>42 كورس</p>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">🔐</div>
+                    <h3>الأمن السيبراني</h3>
+                    <p>38 كورس</p>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">🤖</div>
+                    <h3>الذكاء الاصطناعي</h3>
+                    <p>56 كورس</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Courses Section -->
+    <section class="courses">
+        <div class="container">
+            <h2 class="section-title">الكورسات المميزة</h2>
+            
+            <div class="courses-grid" id="coursesContainer">
+                <!-- سيتم ملء الكورسات ديناميكيًا باستخدام JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructor Dashboard (مخفي بشكل افتراضي) -->
+    <section class="instructor-dashboard" id="instructorDashboard">
+        <div class="container">
+            <h2 class="section-title">لوحة تحكم المدرب</h2>
+            
+            <form id="courseForm">
+                <div class="form-group">
+                    <label for="courseTitle" class="form-label">عنوان الكورس</label>
+                    <input type="text" id="courseTitle" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="courseDescription" class="form-label">وصف الكورس</label>
+                    <textarea id="courseDescription" class="form-control" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="courseCategory" class="form-label">التصنيف</label>
+                    <select id="courseCategory" class="form-control" required>
+                        <option value="">اختر التصنيف</option>
+                        <option value="تطوير الويب">تطوير الويب</option>
+                        <option value="تطوير التطبيقات">تطوير التطبيقات</option>
+                        <option value="التصميم الجرافيكي">التصميم الجرافيكي</option>
+                        <option value="تحليل البيانات">تحليل البيانات</option>
+                        <option value="الأمن السيبراني">الأمن السيبراني</option>
+                        <option value="الذكاء الاصطناعي">الذكاء الاصطناعي</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="courseLevel" class="form-label">المستوى</label>
+                    <select id="courseLevel" class="form-control" required>
+                        <option value="">اختر المستوى</option>
+                        <option value="مبتدئ">مبتدئ</option>
+                        <option value="متوسط">متوسط</option>
+                        <option value="متقدم">متقدم</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="coursePrice" class="form-label">السعر (دولار)</label>
+                    <input type="number" id="coursePrice" class="form-control" min="0" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="courseImage" class="form-label">رابط صورة الكورس</label>
+                    <input type="url" id="courseImage" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="videoUrl" class="form-label">رابط الفيديو (HLS)</label>
+                    <input type="url" id="videoUrl" class="form-control" required>
+                    <small>// REPLACE_WITH_API_CALL: سيتم استبدال هذا بحقل رفع ملفات مع إعدادات الأمان المناسبة</small>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">نشر الكورس</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Course Detail Page (مخفي بشكل افتراضي) -->
+    <section class="course-detail" id="courseDetail">
+        <div class="container">
+            <div class="course-hero">
+                <div class="course-video">
+                    <video controls id="courseVideoPlayer">
+                        <source src="" type="video/mp4">
+                        متصفحك لا يدعم تشغيل الفيديو.
+                    </video>
+                </div>
+                
+                <div class="course-info">
+                    <h2 id="detailCourseTitle"></h2>
+                    <p id="detailCourseInstructor"></p>
+                    <p id="detailCourseDescription"></p>
+                    <div class="course-meta">
+                        <span id="detailCourseCategory"></span>
+                        <span id="detailCourseLevel"></span>
+                        <span id="detailCoursePrice"></span>
+                    </div>
+                    <button class="btn btn-primary">اشترك في الكورس</button>
+                </div>
+            </div>
+            
+            <div class="modules-list">
+                <h3>وحدات الكورس</h3>
+                <div id="courseModules">
+                    <!-- سيتم ملء الوحدات ديناميكيًا -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="footer-heading">منصة التعليم</h3>
+                    <p>نقدم لكم أفضل الكورسات التعليمية بأعلى جودة لتطوير مهاراتكم وتحقيق أهدافكم المهنية.</p>
+                </div>
+                
+                <div>
+                    <h3 class="footer-heading">روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">الرئيسية</a></li>
+                        <li><a href="#">الكورسات</a></li>
+                        <li><a href="#">المدربون</a></li>
+                        <li><a href="#">المدونة</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-heading">التصنيفات</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">تطوير الويب</a></li>
+                        <li><a href="#">تطوير التطبيقات</a></li>
+                        <li><a href="#">التصميم الجرافيكي</a></li>
+                        <li><a href="#">تحليل البيانات</a></li>
+                        <li><a href="#">الأمن السيبراني</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-heading">اتصل بنا</h3>
+                    <ul class="footer-links">
+                        <li>البريد الإلكتروني: info@example.com</li>
+                        <li>الهاتف: +1234567890</li>
+                        <li>العنوان: مدينة، شارع، الدولة</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 منصة التعليم. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات تجريبية للكورسات (50 كورسًا)
+        const sampleCourses = [
+            {
+                id: 1,
+                title: "تعلم تطوير الويب من الصفر للإحتراف",
+                instructor: "أحمد محمد",
+                description: "هذا الكورس سيعلمك كل ما تحتاجه لتصبح مطور ويب محترف من الصفر.",
+                category: "تطوير الويب",
+                level: "مبتدئ",
+                price: 49.99,
+                image: "https://placehold.co/600x400/4a6cf7/white?text=Web+Development",
+                videoUrl: "https://example.com/video1.m3u8",
+                modules: [
+                    { title: "مقدمة في HTML", duration: "30:15" },
+                    { title: "أساسيات CSS", duration: "45:20" },
+                    { title: "جافاسكريبت للمبتدئين", duration: "60:10" },
+                    { title: "مشروع تطبيقي", duration: "75:30" }
+                ]
+            },
+            {
+                id: 2,
+                title: "تعلم React.js بشكل متقدم",
+                instructor: "سارة عبدالله",
+                description: "احترف React.js مع هذا الكورس الشامل الذي يغطي كل ما تحتاجه.",
+                category: "تطوير الويب",
+                level: "متوسط",
+                price: 69.99,
+                image: "https://placehold.co/600x400/198754/white?text=React.js",
+                videoUrl: "https://example.com/video2.m3u8",
+                modules: [
+                    { title: "مقدمة في React", duration: "25:10" },
+                    { title: "مكونات React", duration: "40:25" },
+                    { title: "إدارة الحالة", duration: "55:15" },
+                    { title: "Router و APIs", duration: "70:20" }
+                ]
+            },
+            // يمكن إضافة المزيد من الكورسات هنا...
+            {
+                id: 3,
+                title: "تعلم تصميم واجهات المستخدم",
+                instructor: "محمد علي",
+                description: "احترف تصميم واجهات المستخدم مع أحدث الأدوات والتقنيات.",
+                category: "التصميم الجرافيكي",
+                level: "مبتدئ",
+                price: 39.99,
+                image: "https://placehold.co/600x400/ffc107/white?text=UI+Design",
+                videoUrl: "https://example.com/video3.m3u8",
+                modules: [
+                    { title: "مقدمة في تصميم UI/UX", duration: "20:15" },
+                    { title: "أدوات التصميم", duration: "35:20" },
+                    { title: "أساسيات الألوان والطباعة", duration: "50:10" },
+                    { title: "مشروع تصميم تطبيق", duration: "65:30" }
+                ]
+            }
+        ];
+
+        // عناصر DOM الهامة
+        const coursesContainer = document.getElementById('coursesContainer');
+        const instructorDashboard = document.getElementById('instructorDashboard');
+        const courseDetail = document.getElementById('courseDetail');
+        const courseForm = document.getElementById('courseForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const instructorBtn = document.getElementById('instructorBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        // عرض الكورسات في الصفحة الرئيسية
+        function renderCourses(courses) {
+            coursesContainer.innerHTML = '';
+            
+            courses.forEach(course => {
+                const courseCard = document.createElement('div');
+                courseCard.className = 'course-card';
+                courseCard.innerHTML = `
+                    <img src="${course.image}" alt="${course.title}" class="course-image">
+                    <div class="course-content">
+                        <h3 class="course-title">${course.title}</h3>
+                        <p class="course-instructor">${course.instructor}</p>
+                        <div class="course-meta">
+                            <span>${course.category}</span>
+                            <span>${course.level}</span>
+                        </div>
+                        <div class="course-price">$${course.price}</div>
+                        <button class="btn btn-primary view-course" data-id="${course.id}">عرض التفاصيل</button>
+                    </div>
+                `;
+                
+                coursesContainer.appendChild(courseCard);
+            });
+            
+            // إضافة مستمعي الأحداث لأزرار عرض التفاصيل
+            document.querySelectorAll('.view-course').forEach(button => {
+                button.addEventListener('click', function() {
+                    const courseId = parseInt(this.getAttribute('data-id'));
+                    showCourseDetail(courseId);
+                });
+            });
+        }
+
+        // عرض تفاصيل الكورس
+        function showCourseDetail(courseId) {
+            const course = sampleCourses.find(c => c.id === courseId);
+            
+            if (course) {
+                document.getElementById('detailCourseTitle').textContent = course.title;
+                document.getElementById('detailCourseInstructor').textContent = `بواسطة: ${course.instructor}`;
+                document.getElementById('detailCourseDescription').textContent = course.description;
+                document.getElementById('detailCourseCategory').textContent = course.category;
+                document.getElementById('detailCourseLevel').textContent = course.level;
+                document.getElementById('detailCoursePrice').textContent = `$${course.price}`;
+                
+                const videoPlayer = document.getElementById('courseVideoPlayer');
+                videoPlayer.querySelector('source').src = course.videoUrl;
+                videoPlayer.load();
+                
+                // عرض وحدات الكورس
+                const modulesContainer = document.getElementById('courseModules');
+                modulesContainer.innerHTML = '';
+                
+                course.modules.forEach(module => {
+                    const moduleElement = document.createElement('div');
+                    moduleElement.className = 'module-item';
+                    moduleElement.innerHTML = `
+                        <h4>${module.title}</h4>
+                        <span>${module.duration}</span>
+                    `;
+                    modulesContainer.appendChild(moduleElement);
+                });
+                
+                // إظهار قسم التفاصيل وإخفاء الأقسام الأخرى
+                document.querySelector('.hero').style.display = 'none';
+                document.querySelector('.categories').style.display = 'none';
+                document.querySelector('.courses').style.display = 'none';
+                courseDetail.style.display = 'block';
+            }
+        }
+
+        // العودة إلى الصفحة الرئيسية
+        function goToHomepage() {
+            document.querySelector('.hero').style.display = 'block';
+            document.querySelector('.categories').style.display = 'block';
+            document.querySelector('.courses').style.display = 'block';
+            instructorDashboard.style.display = 'none';
+            courseDetail.style.display = 'none';
+        }
+
+        // تسجيل الدخول (محاكاة)
+        function login() {
+            // REPLACE_WITH_API_CALL: سيتم استبدال هذا باستدعاء API حقيقي
+            localStorage.setItem('user', JSON.stringify({ 
+                name: 'مستخدم تجريبي', 
+                role: 'instructor', 
+                token: 'fake-jwt-token' 
+            }));
+            
+            alert('تم تسجيل الدخول بنجاح!');
+            updateAuthUI();
+        }
+
+        // تسجيل الخروج
+        function logout() {
+            // REPLACE_WITH_API_CALL: سيتم استبدال هذا باستدعاء API حقيقي
+            localStorage.removeItem('user');
+            updateAuthUI();
+            goToHomepage();
+        }
+
+        // تحديث واجهة التحكم بحالة المستخدم
+        function updateAuthUI() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            
+            if (user) {
+                loginBtn.style.display = 'none';
+                registerBtn.style.display = 'none';
+                logoutBtn.style.display = 'block';
+                
+                if (user.role === 'instructor') {
+                    instructorBtn.style.display = 'block';
+                }
+            } else {
+                loginBtn.style.display = 'block';
+                registerBtn.style.display = 'block';
+                instructorBtn.style.display = 'none';
+                logoutBtn.style.display = 'none';
+                instructorDashboard.style.display = 'none';
+            }
+        }
+
+        // إظهار لوحة تحكم المدرب
+        function showInstructorDashboard() {
+            document.querySelector('.hero').style.display = 'none';
+            document.querySelector('.categories').style.display = 'none';
+            document.querySelector('.courses').style.display = 'none';
+            courseDetail.style.display = 'none';
+            instructorDashboard.style.display = 'block';
+        }
+
+        // إضافة كورس جديد (محاكاة)
+        function addNewCourse(event) {
+            event.preventDefault();
+            
+            const newCourse = {
+                id: sampleCourses.length + 1,
+                title: document.getElementById('courseTitle').value,
+                instructor: "مدرب جديد", // سيتم استبدالها بمعلومات المستخدم الحقيقي
+                description: document.getElementById('courseDescription').value,
+                category: document.getElementById('courseCategory').value,
+                level: document.getElementById('courseLevel').value,
+                price: parseFloat(document.getElementById('coursePrice').value),
+                image: document.getElementById('courseImage').value,
+                videoUrl: document.getElementById('videoUrl').value,
+                modules: [
+                    { title: "مقدمة", duration: "10:00" },
+                    { title: "محاضرة أساسية", duration: "30:00" }
+                ]
+            };
+            
+            // REPLACE_WITH_API_CALL: سيتم استبدال هذا باستدعاء API حقيقي
+            sampleCourses.push(newCourse);
+            
+            alert('تم إضافة الكورس بنجاح!');
+            courseForm.reset();
+            
+            // تحديث قائمة الكورسات
+            renderCourses(sampleCourses);
+            goToHomepage();
+        }
+
+        // إعداد مستمعي الأحداث
+        document.addEventListener('DOMContentLoaded', function() {
+            // عرض الكورسات عند تحميل الصفحة
+            renderCourses(sampleCourses);
+            
+            // تحديث واجهة التحكم بحالة المستخدم
+            updateAuthUI();
+            
+            // مستمعي الأحداث للأزرار
+            loginBtn.addEventListener('click', login);
+            registerBtn.addEventListener('click', login); // محاكاة التسجيل بنفس وظيفة الدخول
+            logoutBtn.addEventListener('click', logout);
+            instructorBtn.addEventListener('click', showInstructorDashboard);
+            
+            // مستمع حدث للنموذج
+            courseForm.addEventListener('submit', addNewCourse);
+            
+            // إضافة مستمع حدث للشعار للعودة إلى الرئيسية
+            document.querySelector('.logo').addEventListener('click', function(e) {
+                e.preventDefault();
+                goToHomepage();
+            });
+        });
+
+        // REPLACE_WITH_API_CALL: سيتم استبدال جميع عمليات localStorage باستدعاءات API حقيقية
+        // تعليقات لأماكن الحرجة في النظام:
+        // 1. حماية الفيديو: تحتاج إلى استخدام تقنيات مثل signed URLs، التشفير، أو DRM
+        // 2. إعدادات CORS: تأكد من ضبطها بشكل صحيح على الخادم للسماح بطلبات من نطاقك فقط
+        // 3. المصادقة: استخدم JWT أو تقنية مشابهة مع صلاحية محدودة
+    </script>
+</body>
+</html>

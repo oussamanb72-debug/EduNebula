@@ -1,0 +1,14 @@
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│   Frontend      │    │   API Gateway   │    │   Media         │
+│   (Next.js)     │◄──►│   & Microservices│◄──►│   Processing   │
+│   Vercel/Cloud  │    │   Cloud Run     │    │   (Transcoder)  │
+│   CDN           │    │   GKE           │    │   GCS + CDN     │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+         │                      │                      │
+         │                      │                      │
+         ▼                      ▼                      ▼
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│   Global CDN    │    │   Databases     │    │   Object Storage│
+│   Cloudflare    │    │   Cloud SQL     │    │   GCS Buckets   │
+│   Cloud CDN     │    │   Firestore     │    │   Multi-region  │
+└─────────────────┘    └─────────────────┘    └─────────────────┘

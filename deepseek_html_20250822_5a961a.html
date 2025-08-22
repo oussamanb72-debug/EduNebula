@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التعليم - تفاصيل الكورس</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6cf7;
+            --secondary-color: #6c757d;
+            --success-color: #198754;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --background-color: #f9fafb;
+            --text-color: #333;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 20px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: var(--border-radius);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* Course Detail Styles */
+        .course-detail {
+            padding: 40px 0;
+        }
+
+        .course-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 992px) {
+            .course-header {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .course-video {
+            background-color: #000;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            position: relative;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+        }
+
+        .course-video video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .course-info {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .course-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .course-instructor {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .course-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+
+        .course-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 15px 0;
+        }
+
+        .course-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .enroll-btn {
+            padding: 12px 24px;
+            font-size: 1.1rem;
+        }
+
+        .wishlist-btn {
+            padding: 12px 16px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .wishlist-btn:hover {
+            background-color: #f8f9fa;
+        }
+
+        .course-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .course-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .modules-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .modules-header {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .module-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .module-item:hover {
+            background-color: #f5f5f5;
+        }
+
+        .module-item:last-child {
+            border-bottom: none;
+        }
+
+        .module-duration {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+
+        .module-locked {
+            color: var(--secondary-color);
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .instructor-card, .reviews-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .instructor-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .instructor-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .instructor-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .instructor-stats {
+            display: flex;
+            gap: 15px;
+            margin: 10px 0;
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #ffc107;
+        }
+
+        .reviews-header {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .review-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+        }
+
+        .review-date {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+
+        /* Improved Search Styles */
+        .search-section {
+            background: linear-gradient(to left, rgba(74, 108, 247, 0.1), rgba(74, 108, 247, 0.05));
+            padding: 40px 0;
+        }
+
+        .search-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .search-container {
+                flex-direction: column;
+            }
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            border: 1px solid #ddd;
+            font-size: 1rem;
+        }
+
+        .search-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            border: 1px solid #ddd;
+            background-color: white;
+            cursor: pointer;
+        }
+
+        .search-results {
+            margin-top: 40px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .result-count {
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-heading {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+            padding-right: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Enrollment Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            display: none;
+        }
+
+        .modal {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+        }
+
+        .modal-body {
+            margin-bottom: 25px;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Progress bar */
+        .progress-container {
+            margin: 20px 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-menu {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .course-title {
+                font-size: 1.5rem;
+            }
+            
+            .course-meta {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .course-actions {
+                flex-direction: column;
+            }
+            
+            .enroll-btn, .wishlist-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">منصة التعليم</a>
+            
+            <ul class="nav-menu">
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#">الكورسات</a></li>
+                <li><a href="#">المدربون</a></li>
+                <li><a href="#">المدونة</a></li>
+                <li><a href="#">اتصل بنا</a></li>
+            </ul>
+            
+            <div class="auth-buttons">
+                <button class="btn btn-outline" id="loginBtn">تسجيل الدخول</button>
+                <button class="btn btn-primary" id="registerBtn">إنشاء حساب</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Improved Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-header">
+                <h2>ابحث عن الكورس المناسب لك</h2>
+                <p>استخدم محرك البحث المتقدم للعثور على الكورس الذي تبحث عنه</p>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="ابحث عن كورس، موضوع، أو مدرب...">
+                <button class="btn btn-primary">بحث</button>
+            </div>
+            
+            <div class="search-filters">
+                <select class="filter-select">
+                    <option value="">جميع التصنيفات</option>
+                    <option value="تطوير الويب">تطوير الويب</option>
+                    <option value="تطوير التطبيقات">تطوير التطبيقات</option>
+                    <option value="التصميم الجرافيكي">التصميم الجرافيكي</option>
+                </select>
+                
+                <select class="filter-select">
+                    <option value="">جميع المستويات</option>
+                    <option value="مبتدئ">مبتدئ</option>
+                    <option value="متوسط">متوسط</option>
+                    <option value="متقدم">متقدم</option>
+                </select>
+                
+                <select class="filter-select">
+                    <option value="">الترتيب حسب</option>
+                    <option value="newest">الأحدث</option>
+                    <option value="popular">الأكثر شيوعاً</option>
+                    <option value="rating">الأعلى تقييماً</option>
+                </select>
+                
+                <div>
+                    <label>
+                        <input type="checkbox" id="freeCourses"> كورسات مجانية فقط
+                    </label>
+                </div>
+            </div>
+            
+            <div class="search-results">
+                <div class="result-count">عرض 1-10 من 50 نتيجة</div>
+                <div class="results-grid">
+                    <!-- سيتم ملء نتائج البحث ديناميكياً -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Detail Section -->
+    <section class="course-detail">
+        <div class="container">
+            <div class="course-header">
+                <div class="course-video">
+                    <video controls poster="https://placehold.co/800x450/4a6cf7/white?text=معاينة+الكورس">
+                        <source src="" type="video/mp4">
+                        متصفحك لا يدعم تشغيل الفيديو.
+                    </video>
+                </div>
+                
+                <div class="course-info">
+                    <h1 class="course-title">تعلم تطوير الويب من الصفر للإحتراف</h1>
+                    <p class="course-instructor">بواسطة: <a href="#">أحمد محمد</a></p>
+                    
+                    <div class="course-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-folder"></i>
+                            <span>تطوير الويب</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>مبتدئ</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>10 ساعات</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-users"></i>
+                            <span>1,245 طالب</span>
+                        </div>
+                    </div>
+                    
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>4.5 (120 تقييم)</span>
+                    </div>
+                    
+                    <div class="course-price">$49.99 <span class="original-price">$99.99</span></div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>تقدم الكورس</span>
+                            <span>25% مكتمل</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 25%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="course-actions">
+                        <button class="btn btn-success enroll-btn" id="enrollBtn">سجل في الكورس الآن</button>
+                        <button class="wishlist-btn" title="إضافة إلى المفضلة">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <button class="wishlist-btn" title="مشاركة الكورس">
+                            <i class="fas fa-share-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="course-content">
+                <div class="modules-container">
+                    <div class="modules-header">
+                        <h3>محتويات الكورس</h3>
+                        <p>12 وحدة • 45 محاضرة • المدة الإجمالية 10 ساعات</p>
+                    </div>
+                    
+                    <div class="module-item">
+                        <div>
+                            <h4>مقدمة في HTML</h4>
+                            <p>5 محاضرات • 45 دقيقة</p>
+                        </div>
+                        <span class="module-duration">45 دقيقة</span>
+                    </div>
+                    
+                    <div class="module-item">
+                        <div>
+                            <h4>أساسيات CSS</h4>
+                            <p>8 محاضرات • 1 ساعة 20 دقيقة</p>
+                        </div>
+                        <span class="module-duration">1:20 ساعة</span>
+                    </div>
+                    
+                    <div class="module-item">
+                        <div>
+                            <h4>جافاسكريبت للمبتدئين</h4>
+                            <p>10 محاضرات • 2 ساعات 15 دقيقة</p>
+                        </div>
+                        <span class="module-duration">2:15 ساعة</span>
+                    </div>
+                    
+                    <div class="module-item module-locked">
+                        <div>
+                            <h4>مشروع تطبيقي (محتوى مقفل)</h4>
+                            <p>4 محاضرات • 1 ساعة 30 دقيقة</p>
+                        </div>
+                        <span class="module-duration"><i class="fas fa-lock"></i></span>
+                    </div>
+                </div>
+                
+                <div class="sidebar">
+                    <div class="instructor-card">
+                        <div class="instructor-header">
+                            <img src="https://placehold.co/100x100/4a6cf7/white?text=أ" alt="المدرب" class="instructor-avatar">
+                            <div>
+                                <h3 class="instructor-name">أحمد محمد</h3>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <span>4.8</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p>مطور ومصمم ويب بخبرة أكثر من 10 سنوات في مجال تطوير الويب وتطبيقات الموبايل.</p>
+                        
+                        <div class="instructor-stats">
+                            <span><i class="fas fa-users"></i> 5,240 طالب</span>
+                            <span><i class="fas fa-play-circle"></i> 15 كورس</span>
+                        </div>
+                        
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 15px;">مشاهدة جميع الكورسات</button>
+                    </div>
+                    
+                    <div class="reviews-card">
+                        <div class="reviews-header">
+                            <h3>التقييمات والمراجعات</h3>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.5 (120 تقييم)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="reviewer-name">محمد السيد</span>
+                                <span class="review-date">منذ أسبوع</span>
+                            </div>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p>كورس رائع ومحتوى ممتاز، أنصح الجميع به</p>
+                        </div>
+                        
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="reviewer-name">فاطمة أحمد</span>
+                                <span class="review-date">منذ 3 أيام</span>
+                            </div>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <p>شرح واضح ومنهجية ممتازة، لكن أتمنى إضافة أمثلة أكثر</p>
+                        </div>
+                        
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 15px;">عرض جميع التقييمات</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enrollment Modal -->
+    <div class="modal-overlay" id="enrollmentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">تسجيل في الكورس</h2>
+            </div>
+            <div class="modal-body">
+                <p>أنت على وشك التسجيل في كورس <strong>"تعلم تطوير الويب من الصفر للإحتراف"</strong></p>
+                <p>السعر: <span class="course-price">$49.99</span></p>
+                
+                <div class="payment-options">
+                    <h4>اختر طريقة الدفع:</h4>
+                    <div>
+                        <label>
+                            <input type="radio" name="payment" value="card" checked> بطاقة ائتمان
+                        </label>
+                    </div>
+                    <div>
+                        <label>
+                            <input type="radio" name="payment" value="paypal"> PayPal
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelEnroll">إلغاء</button>
+                <button class="btn btn-success" id="confirmEnroll">تأكيد التسجيل</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="footer-heading">منصة التعليم</h3>
+                    <p>نقدم لكم أفضل الكورسات التعليمية بأعلى جودة لتطوير مهاراتكم وتحقيق أهدافكم المهنية.</p>
+                </div>
+                
+                <div>
+                    <h3 class="footer-heading">روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">الرئيسية</a></li>
+                        <li><a href="#">الكورسات</a></li>
+                        <li><a href="#">المدربون</a></li>
+                        <li><a href="#">المدونة</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-heading">التصنيفات</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">تطوير الويب</a></li>
+                        <li><a href="#">تطوير التطبيقات</a></li>
+                        <li><a href="#">التصميم الجرافيكي</a></li>
+                        <li><a href="#">تحليل البيانات</a></li>
+                        <li><a href="#">الأمن السيبراني</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-heading">اتصل بنا</h3>
+                    <ul class="footer-links">
+                        <li>البريد الإلكتروني: info@example.com</li>
+                        <li>الهاتف: +1234567890</li>
+                        <li>العنوان: مدينة، شارع، الدولة</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 منصة التعليم. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات تجريبية للكورسات
+        const courses = [
+            {
+                id: 1,
+                title: "تعلم تطوير الويب من الصفر للإحتراف",
+                instructor: "أحمد محمد",
+                description: "هذا الكورس سيعلمك كل ما تحتاجه لتصبح مطور ويب محترف من الصفر.",
+                category: "تطوير الويب",
+                level: "مبتدئ",
+                price: 49.99,
+                originalPrice: 99.99,
+                rating: 4.5,
+                enrollment: 1245,
+                image: "https://placehold.co/600x400/4a6cf7/white?text=Web+Development",
+                videoUrl: "https://example.com/video1.m3u8",
+                duration: "10 ساعات",
+                modules: 12,
+                lectures: 45
+            },
+            {
+                id: 2,
+                title: "تعلم React.js بشكل متقدم",
+                instructor: "سارة عبدالله",
+                description: "احترف React.js مع هذا الكورس الشامل الذي يغطي كل ما تحتاجه.",
+                category: "تطوير الويب",
+                level: "متوسط",
+                price: 69.99,
+                rating: 4.7,
+                enrollment: 845,
+                image: "https://placehold.co/600x400/198754/white?text=React.js",
+                videoUrl: "https://example.com/video2.m3u8",
+                duration: "14 ساعة",
+                modules: 15,
+                lectures: 60
+            },
+            {
+                id: 3,
+                title: "تعلم تصميم واجهات المستخدم",
+                instructor: "محمد علي",
+                description: "احترف تصميم واجهات المستخدم مع أحدث الأدوات والتقنيات.",
+                category: "التصميم الجرافيكي",
+                level: "مبتدئ",
+                price: 39.99,
+                rating: 4.3,
+                enrollment: 956,
+                image: "https://placehold.co/600x400/ffc107/white?text=UI+Design",
+                videoUrl: "https://example.com/video3.m3u8",
+                duration: "8 ساعات",
+                modules: 10,
+                lectures: 35
+            }
+        ];
+
+        // عناصر DOM الهامة
+        const enrollmentModal = document.getElementById('enrollmentModal');
+        const enrollBtn = document.getElementById('enrollBtn');
+        const cancelEnroll = document.getElementById('cancelEnroll');
+        const confirmEnroll = document.getElementById('confirmEnroll');
+        const wishlistBtn = document.querySelector('.wishlist-btn');
+        const searchInput = document.querySelector('.search-input');
+        const resultsGrid = document.querySelector('.results-grid');
+
+        // عرض نتائج البحث
+        function renderSearchResults() {
+            resultsGrid.innerHTML = '';
+            
+            courses.forEach(course => {
+                const courseCard = document.createElement('div');
+                courseCard.className = 'course-card';
+                courseCard.innerHTML = `
+                    <img src="${course.image}" alt="${course.title}" class="course-image">
+                    <div class="course-content">
+                        <h3 class="course-title">${course.title}</h3>
+                        <p class="course-instructor">بواسطة: ${course.instructor}</p>
+                        <div class="course-meta">
+                            <span>${course.category}</span>
+                            <span>${course.level}</span>
+                        </div>
+                        <div class="course-price">$${course.price}</div>
+                        <button class="btn btn-primary view-course" data-id="${course.id}">عرض التفاصيل</button>
+                    </div>
+                `;
+                
+                resultsGrid.appendChild(courseCard);
+            });
+        }
+
+        // إظهار/إخفاء Modal التسجيل
+        enrollBtn.addEventListener('click', () => {
+            enrollmentModal.style.display = 'flex';
+        });
+
+        cancelEnroll.addEventListener('click', () => {
+            enrollmentModal.style.display = 'none';
+        });
+
+        confirmEnroll.addEventListener('click', () => {
+            alert('تم تسجيلك في الكورس بنجاح!');
+            enrollmentModal.style.display = 'none';
+            enrollBtn.textContent = 'انتقل إلى الكورس';
+            enrollBtn.classList.remove('btn-success');
+            enrollBtn.classList.add('btn-primary');
+        });
+
+        // إضافة/إزالة من المفضلة
+        wishlistBtn.addEventListener('click', function() {
+            const icon = this.querySelector('i');
+            if (icon.classList.contains('far')) {
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+                this.style.color = '#dc3545';
+                alert('تمت إضافة الكورس إلى المفضلة');
+            } else {
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+                this.style.color = '';
+                alert('تمت إزالة الكورس من المفضلة');
+            }
+        });
+
+        // البحث في الكورسات
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            // في التطبيق الحقيقي، سيتم إجراء البحث على الخادم
+            console.log('بحث عن: ', searchTerm);
+        });
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            renderSearchResults();
+            
+            // إضافة مستمعي الأحداث لأزرار عرض التفاصيل
+            document.querySelectorAll('.view-course').forEach(button => {
+                button.addEventListener('click', function() {
+                    const courseId = parseInt(this.getAttribute('data-id'));
+                    // في التطبيق الحقيقي، سيتم توجيه المستخدم إلى صفحة الكورس
+                    console.log('عرض تفاصيل الكورس: ', courseId);
+                    alert('سيتم توجيهك إلى صفحة الكورس');
+                });
+            });
+        });
+
+        // REPLACE_WITH_API_CALL: سيتم استبدال هذا باستدعاء API حقيقي
+        // تعليقات لأماكن الحرجة في النظام:
+        // 1. حماية الفيديو: تحتاج إلى استخدام تقنيات مثل signed URLs، التشفير، أو DRM
+        // 2. إعدادات CORS: تأكد من ضبطها بشكل صحيح على الخادم للسماح بطلبات من نطاقك فقط
+        // 3. المصادقة: استخدم JWT أو تقنية مشابهة مع صلاحية محدودة
+    </script>
+</body>
+</html>

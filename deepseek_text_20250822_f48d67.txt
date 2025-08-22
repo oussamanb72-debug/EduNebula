@@ -1,0 +1,144 @@
+my-educational-platform/
+├── app/
+│   ├── (auth)/
+│   │   ├── login/
+│   │   │   └── page.js
+│   │   ├── register/
+│   │   │   └── page.js
+│   │   └── layout.js
+│   ├── (dashboard)/
+│   │   ├── instructor/
+│   │   │   ├── courses/
+│   │   │   │   ├── [id]/
+│   │   │   │   │   └── page.js
+│   │   │   │   ├── new/
+│   │   │   │   │   └── page.js
+│   │   │   │   └── page.js
+│   │   │   ├── analytics/
+│   │   │   │   └── page.js
+│   │   │   └── page.js
+│   │   ├── student/
+│   │   │   ├── my-courses/
+│   │   │   │   └── page.js
+│   │   │   ├── billing/
+│   │   │   │   └── page.js
+│   │   │   └── page.js
+│   │   └── layout.js
+│   ├── courses/
+│   │   ├── [id]/
+│   │   │   └── page.js
+│   │   ├── search/
+│   │   │   └── page.js
+│   │   └── page.js
+│   ├── api/
+│   │   ├── auth/
+│   │   │   └── [...nextauth]/
+│   │   │       └── route.js
+│   │   ├── courses/
+│   │   │   ├── [id]/
+│   │   │   │   └── route.js
+│   │   │   ├── search/
+│   │   │   │   └── route.js
+│   │   │   └── route.js
+│   │   ├── uploads/
+│   │   │   ├── signed-url/
+│   │   │   │   └── route.js
+│   │   │   └── route.js
+│   │   ├── webhooks/
+│   │   │   ├── stripe/
+│   │   │   │   └── route.js
+│   │   │   └── route.js
+│   │   └── admin/
+│   │       └── route.js
+│   ├── globals.css
+│   ├── layout.js
+│   ├── page.js
+│   └── not-found.js
+├── components/
+│   ├── ui/
+│   │   ├── Button.jsx
+│   │   ├── Card.jsx
+│   │   ├── Modal.jsx
+│   │   ├── SearchBar.jsx
+│   │   ├── VideoPlayer.jsx
+│   │   └── index.js
+│   ├── layout/
+│   │   ├── Header.jsx
+│   │   ├── Footer.jsx
+│   │   ├── Navigation.jsx
+│   │   └── index.js
+│   ├── courses/
+│   │   ├── CourseCard.jsx
+│   │   ├── CourseGrid.jsx
+│   │   ├── CourseFilter.jsx
+│   │   ├── CourseForm.jsx
+│   │   └── index.js
+│   ├── dashboard/
+│   │   ├── InstructorDashboard.jsx
+│   │   ├── StudentDashboard.jsx
+│   │   ├── StatsCard.jsx
+│   │   └── index.js
+│   └── auth/
+│       ├── LoginForm.jsx
+│       ├── RegisterForm.jsx
+│       └── index.js
+├── lib/
+│   ├── firebase/
+│   │   ├── admin.js
+│   │   ├── client.js
+│   │   └── storage.js
+│   ├── stripe/
+│   │   ├── client.js
+│   │   ├── server.js
+│   │   └── webhooks.js
+│   ├── utils/
+│   │   ├── api.js
+│   │   ├── auth.js
+│   │   ├── format.js
+│   │   └── validation.js
+│   ├── contexts/
+│   │   ├── AuthContext.js
+│   │   └── CourseContext.js
+│   ├── hooks/
+│   │   ├── useAuth.js
+│   │   ├── useCourses.js
+│   │   ├── useStorage.js
+│   │   └── useApi.js
+│   └── constants/
+│       ├── routes.js
+│       └── config.js
+├── styles/
+│   ├── globals.css
+│   ├── components/
+│   │   ├── courses.css
+│   │   ├── dashboard.css
+│   │   └── ui.css
+│   └── pages/
+│       ├── home.css
+│       └── auth.css
+├── public/
+│   ├── images/
+│   │   ├── logos/
+│   │   └── placeholders/
+│   └── videos/
+│       └── previews/
+├── scripts/
+│   ├── deploy/
+│   │   ├── vercel.js
+│   │   └── firebase.js
+│   ├── migration/
+│   │   └── seed-data.js
+│   └── helpers/
+│       ├── generate-sitemap.js
+│       └── optimize-images.js
+├── middleware.js
+├── next.config.js
+├── firebase.json
+├── firestore.rules
+├── storage.rules
+├── .env.local
+├── .env.example
+├── .gitignore
+├── vercel.json
+├── package.json
+└── README.md
